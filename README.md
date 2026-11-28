@@ -62,7 +62,7 @@ Open an event with ⚙️ **Manage** on its post, or with `/events`. You edit an
 
 - **Edit Series:** how often it repeats, days, last date, and cancel one upcoming date.
 - **Cancel Event:** cancels only this date. The post is marked cancelled and a series carries on. **Reopen Event** undoes it.
-- **Delete Event**, **Repost**, **Save Template**, **Clone Event**.
+- **Delete Event**, **Repost**, **Save Template**, **Clone Event**. Delete Event and Repost (and moving a post to another channel) also remove the old reminder thread.
 
 These actions happen right away. Opening a new panel or list removes your previous one.
 

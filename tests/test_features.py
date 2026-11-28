@@ -38,7 +38,7 @@ constants = {'SCHEMA', 'MIGRATIONS', 'DEFAULT_TZ', 'WEEKDAYS', 'DAY_NAMES', 'CLO
              'SHARED_FIELDS', 'SLOT_FIELDS_STAGED', 'SERIES_STAGED', 'SERIES_COPY', 'SCOPES'}
 functions = {'normalize_tz', 'parse_clock', 'parse_hhmm', 'parse_date', 'event_times', 'current_repeat', 'parse_post',
              'fmt_hm', 'fmt_minutes', 'post_default', 'time_fields', 'next_occurrence', 'load_limits', 'clone_event',
-             'clone_draft_event', 'cleanup_event_posts', 'delete_post', 'lock_for', 'parse_cleanup_delay', 'cleanup_label', 'cleanup_deadline', 'csv_safe', 'export_signup_csv',
+             'clone_draft_event', 'cleanup_event_posts', 'delete_post', 'delete_thread', 'lock_for', 'parse_cleanup_delay', 'cleanup_label', 'cleanup_deadline', 'csv_safe', 'export_signup_csv',
              'chunk_lines', 'role_mentions', 'render_embed', 'post_description', 'has_time_line', 'info_lines',
              'event_time_text', 'repeat_sentence', 'audited_callback', 'scheduled_entries', 'jump_url', 'check_emoji',
              'member_role_ids', 'fit_problem', 'promote', 'promote_all', 'do_join', 'do_leave', 'add_members_to_slot',

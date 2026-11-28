@@ -99,7 +99,28 @@ async def post_event(event_id: int, channel) -> discord.Message:
     return msg
 
 
+async def delete_thread(ev, reason: str = "Event post removed") -> bool:
+    """Delete the event's reminder thread (Discord keeps a thread when its post is deleted). True when it's gone."""
+    if not ev["thread_id"]:
+        return True
+    try:
+        thread = await get_channel(ev["thread_id"])
+        if not isinstance(thread, discord.Thread) or thread.guild.id != ev["guild_id"]:
+            log.error("Event #%s has an invalid linked thread; not deleting it", ev["id"])
+            return False
+        await thread.delete(reason=f"Event #{ev['id']}: {reason}")
+    except discord.NotFound:
+        pass
+    except discord.HTTPException as exc:
+        log.warning("Couldn't delete event #%s thread (the bot needs Manage Threads): %s", ev["id"], exc)
+        return False
+    db.update_event(ev["id"], thread_id=None)
+    return True
+
+
 async def delete_post(ev, *, require_success=False):
+    """Remove the event post and its thread (Delete Event, Repost, moving to another channel)."""
+    await delete_thread(ev)
     if ev["message_id"]:
         try:
             ch = await get_channel(ev["channel_id"])

@@ -41,7 +41,7 @@ class SavePages:
             if end(b) != end(cp):
                 lines.append(f"**Ends:** {end(b)} → {end(cp)}")
         if "channel_id" in f and b["message_id"]:
-            lines.append("-# The post moves to the new channel; signups are kept.")
+            lines.append("-# The post moves to the new channel (its old thread is removed); signups are kept.")
         for src, diff in ch["slot_updates"].items():
             old = next(s for s in self.base["slots"] if s["id"] == src)
             what = []

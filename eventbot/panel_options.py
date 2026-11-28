@@ -171,7 +171,7 @@ class OptionPages:
                 db.update_event(self.eid, channel_id=ch.id)
                 msg = await post_event(self.eid, await get_channel(ch.id))
                 await self.show(i, f"✅ Moved to {msg.jump_url}", update_post=False)
-            self.ask(f"Move the live post to {ch.mention}? The old message is deleted and signups are kept.",
+            self.ask(f"Move the live post to {ch.mention}? The old message and its thread are deleted; signups are kept.",
                      "Move post", go, back="audience", style=discord.ButtonStyle.primary)
             await self.show(inter, update_post=False)
         csel.callback = set_channel

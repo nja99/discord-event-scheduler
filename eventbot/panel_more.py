@@ -140,7 +140,7 @@ class MorePages:
             await delete_post(self.real)
             msg = await post_event(self.oid, await get_channel(self.real["channel_id"]))
             await self.finish_action(i, f"📣 Reposted: {msg.jump_url}", delay=DISMISS_PUBLISHED)
-        self.ask("Repost this event? The old message is deleted and a new one is posted (signups are kept, "
+        self.ask("Repost this event? The old message and its thread are deleted and a new one is posted (signups are kept, "
                  "and the ping goes out again).", "Repost", go, back="more", style=discord.ButtonStyle.primary)
         await self.show(inter, update_post=False)
 
@@ -182,7 +182,7 @@ class MorePages:
             await self.show(i)
         q = f"**Permanently delete** event #{ev['id']} **{ev['title']}**?"
         if ev["message_id"]:
-            q += "\nThe post is removed from the channel."
+            q += "\nThe post and its reminder thread are removed from the channel."
         if n:
             q += f"\n⚠️ All **{n}** signups are lost."
         if active_series(ev):
