@@ -1,0 +1,47 @@
+{
+  "event": {
+    "default": true,
+    "description": "Pick an option below. Click it again to leave.",
+    "reminder": 30,
+    "waitlist": false,
+    "slots": [
+      {
+        "name": "Going",
+        "emoji": "✅",
+        "max": 0
+      },
+      {
+        "name": "Maybe",
+        "emoji": "🤔",
+        "max": 0
+      },
+      {
+        "name": "Late",
+        "emoji": "⏰",
+        "max": 0
+      }
+    ]
+  },
+  "raid": {
+    "description": "Pick your role. When a role is full you join its waitlist and move up automatically.",
+    "reminder": 60,
+    "waitlist": true,
+    "slots": [
+      {
+        "name": "Tank",
+        "emoji": "🛡️",
+        "max": 2
+      },
+      {
+        "name": "Healer",
+        "emoji": "💚",
+        "max": 4
+      },
+      {
+        "name": "Damage",
+        "emoji": "⚔️",
+        "max": 14
+      }
+    ]
+  }
+}
